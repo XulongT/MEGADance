@@ -125,13 +125,24 @@ python test_gpt.py
 
 ## 🎬 Inference
 
-To generate different genres dance based on a given music clip:
+From the project root, place the input WAV files in `demo/1/music/`.
+Extract the pretrained resources into `Pretrained/`, including `Init1.pkl`,
+the SMPL model, and the normalization files. The default demo expects these
+checkpoints:
+
+- `output/cls/30/Model/model.pth`
+- `output/fsq/120/Model/model.pth`
+- `output/gpt/90/Model/model.pth`
+
+Run:
 
 ```bash
 python demo_gpt.py --root_dir ./demo/1
 ```
 
-This will generate the dance motion corresponding to the given music.
+Use `--exp_name` and `--epoch` to select a different checkpoint under
+`output/<experiment>/<epoch>/Model/model.pth`. For each genre, outputs are written
+under the demo directory as JSON in `keypoint/` and SMPL motion in `smpl/`.
 
 
 ---
